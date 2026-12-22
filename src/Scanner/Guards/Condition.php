@@ -267,6 +267,10 @@ final class Condition {
 		list( $from, $to ) = $this->code->trim( $open + 1, $end - 1 );
 		if ( $from <= $to ) {
 			foreach ( TokenList::split( $from, $to, $this->code->find_top_level( $from, $to, array( 'T_COMMA' ) ) ) as list( $first, $last ) ) {
+				// A trailing comma leaves an empty range after the last argument.
+				if ( $first > $to ) {
+					break;
+				}
 				$arguments[] = $this->parse( $first, $last );
 			}
 		}

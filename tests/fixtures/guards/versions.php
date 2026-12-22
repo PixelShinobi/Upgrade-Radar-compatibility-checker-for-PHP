@@ -34,6 +34,10 @@ function guards_versions( $items, $handle ) {
 		$pair = each( $items ); // expect: error PHPCompatibility.FunctionUse.RemovedFunctions.eachDeprecatedRemoved (false alarm)
 	}
 
+	if ( version_compare( PHP_VERSION, '8.0', '<', ) ) {
+		$pair = each( $items ); // expect: error PHPCompatibility.FunctionUse.RemovedFunctions.eachDeprecatedRemoved (false alarm)
+	}
+
 	if ( version_compare( phpversion(), '8.0.0', 'lt' ) ) {
 		$pair = each( $items ); // expect: error PHPCompatibility.FunctionUse.RemovedFunctions.eachDeprecatedRemoved (false alarm)
 	}
